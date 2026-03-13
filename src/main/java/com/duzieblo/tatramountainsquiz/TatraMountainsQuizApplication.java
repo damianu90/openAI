@@ -11,10 +11,10 @@ import java.util.Scanner;
 @SpringBootApplication
 public class TatraMountainsQuizApplication implements CommandLineRunner {
 
-    private final OpenAICaller openAICaller;
+    private final QuizService quizService;
 
-    public TatraMountainsQuizApplication(OpenAICaller openAICaller) {
-        this.openAICaller = openAICaller;
+    public TatraMountainsQuizApplication(QuizService quizService) {
+        this.quizService = quizService;
     }
 
     public static void main(String[] args) {
@@ -31,7 +31,7 @@ public class TatraMountainsQuizApplication implements CommandLineRunner {
         byte numberQuestions = scanner.nextByte();
 
 
-        List<QuizQuestion> questions = openAICaller.generateQuiz(numberQuestions);
+        List<QuizQuestion> questions = quizService.generateQuiz(numberQuestions);
         List<QuizQuestion> incorrectQuestions = new ArrayList<>();
 
         boolean[] anwers = new boolean[numberQuestions];
